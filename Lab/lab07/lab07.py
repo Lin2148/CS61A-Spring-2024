@@ -40,6 +40,13 @@ class Account:
         """Return the number of years until balance would grow to amount."""
         assert self.balance > 0 and amount > 0 and self.interest > 0
         "*** YOUR CODE HERE ***"
+        balance = self.balance
+        years = 0
+        while balance < amount:
+            balance = balance * (1 + self.interest)
+            years += 1
+        return years
+    
 
 
 class FreeChecking(Account):
@@ -70,8 +77,40 @@ class FreeChecking(Account):
     free_withdrawals = 2
 
     "*** YOUR CODE HERE ***"
+    max_withdrawal = 10
+    interest = 0.02
+    def __init__(self, account_holder):
+        self.withdraw_fee = 1
+        self.free_withdrawals = 2
+        self.holder = account_holder
+
+    def deposit(self, amount):
+        self.balance = self.balance + amount
+        return self.balance
+
+    def withdraw(self, amount):
+        if self.free_withdrawals > 0:
+            if amount > self.balance:
+                self.free_withdrawals -= 1
+                return "Insufficient funds"
+            if amount > self.max_withdrawal:
+                self.free_withdrawals -= 1
+                return "Can't withdraw that amount"
+            else:
+                self.free_withdrawals -= 1
+                self.balance = self.balance - amount
+                return self.balance
+        else:
+            if amount + self.withdraw_fee > self.balance :
+                return "Insufficient funds"
+            if amount > self.max_withdrawal:
+                return "Can't withdraw that amount"
+            else:
+                self.balance = self.balance - amount - self.withdraw_fee
+                return self.balance
 
 
+    
 def without(s, i):
     """Return a new linked list like s but without the element at index i.
 
@@ -86,6 +125,15 @@ def without(s, i):
     True
     """
     "*** YOUR CODE HERE ***"
+    # if no end case return tuple() to rest attr
+    if s is Link.empty:
+        return Link.empty
+    
+    if i != 0:
+        return Link(s.first,without(s.rest, i-1))
+
+    else:
+        return Link(s.rest.first, s.rest.rest)
 
 
 def duplicate_link(s, val):
@@ -105,6 +153,14 @@ def duplicate_link(s, val):
     Link(1, Link(2, Link(2, Link(2, Link(2, Link(3))))))
     """
     "*** YOUR CODE HERE ***"
+    tmp = s
+    while tmp is not Link.empty:
+        if tmp.first == val:
+            newLink = Link(val, tmp.rest)
+            tmp.rest = newLink
+            tmp = tmp.rest.rest
+        else:
+            tmp = tmp.rest
 
 
 class Link:
