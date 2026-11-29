@@ -306,7 +306,7 @@ class WallAnt(Ant):
     food_cost = 4
     implemented = True  
 
-    def __init__(self, health=1):
+    def __init__(self, health=4):
         """Create an Ant with a HEALTH quantity."""
         super().__init__(health)
 # END Problem 6
